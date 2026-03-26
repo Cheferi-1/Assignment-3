@@ -1,0 +1,167 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Account - Multi-Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-orange: #f26522;
+            --facebook-blue: #1877F2;
+            --instagram-pink: #E4405F;
+            --twitter-black: #000000;
+            --border-color: #ddd;
+            --bg-light: #f9f9f9;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .form-container {
+            background: #fff;
+            width: 90%;
+            max-width: 450px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        h2 { text-align: center; margin-bottom: 30px; color: #333; }
+
+        .section-header { margin-bottom: 15px; }
+        .section-title { font-weight: 700; font-size: 15px; display: block; }
+        .instruction { font-size: 13px; color: #666; }
+
+        /* Icon Dropdown Container */
+        .custom-select-container {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0 12px;
+            margin-bottom: 20px;
+            background: #fff;
+            transition: border-color 0.3s;
+        }
+
+        #platform-icon {
+            font-size: 20px;
+            margin-right: 12px;
+            width: 24px;
+            text-align: center;
+            /* Smooth color transition */
+            transition: color 0.3s ease;
+        }
+
+        /* Initial color for Facebook */
+        .fa-facebook { color: var(--facebook-blue); }
+        .fa-instagram { color: var(--instagram-pink); }
+        .fa-x-twitter { color: var(--twitter-black); }
+
+        select {
+            border: none;
+            background: transparent;
+            padding: 12px 0;
+            width: 100%;
+            font-size: 15px;
+            outline: none;
+            cursor: pointer;
+            appearance: none;
+        }
+
+        .input-group { margin-bottom: 20px; }
+        label { font-size: 12px; color: var(--primary-orange); font-weight: 600; display: block; margin-bottom: 5px; }
+        
+        input, textarea {
+            width: 100%; padding: 12px; border: 1px solid var(--border-color);
+            border-radius: 6px; font-size: 14px; box-sizing: border-box; outline: none;
+        }
+
+        .hint { font-size: 11px; color: #999; margin-top: 5px; }
+
+        .btn-continue {
+            background-color: var(--primary-orange); color: white; border: none;
+            width: 100%; padding: 15px; font-size: 16px; font-weight: bold;
+            border-radius: 6px; cursor: pointer; margin-top: 10px;
+            transition: opacity 0.3s;
+        }
+
+        .btn-continue:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Add Account</h2>
+    
+    <div class="section-header">
+        <span class="section-title">Account Information</span>
+        <span class="instruction">You can only select one account at a time</span>
+    </div>
+
+    <form id="accountForm">
+        <div class="custom-select-container">
+            <i id="platform-icon" class="fa-brands fa-facebook"></i>
+            <select id="platform-select" name="platform">
+                <option value="facebook">Facebook</option>
+                <option value="instagram">Instagram</option>
+                <option value="twitter">Twitter</option>
+            </select>
+            <i class="fas fa-chevron-down" style="color: #ccc; font-size: 12px;"></i>
+        </div>
+
+        <div class="input-group">
+            <label>Name</label>
+            <input type="text" id="account-name" value="5 years">
+            <div id="name-hint" class="hint">For e.g., 4 Years Facebook Account</div>
+        </div>
+
+        <div class="input-group">
+            <label>Description</label>
+            <textarea id="account-desc">Acctbazaar.com</textarea>
+        </div>
+
+        <div class="input-group">
+            <input type="number" placeholder="Enter your price">
+        </div>
+
+        <button type="submit" class="btn-continue">Continue</button>
+    </form>
+</div>
+
+<script>
+    const selectElement = document.getElementById('platform-select');
+    const iconElement = document.getElementById('platform-icon');
+    const hintElement = document.getElementById('name-hint');
+
+    selectElement.addEventListener('change', (event) => {
+        const platform = event.target.value;
+        
+        // Clear existing brand classes
+        iconElement.classList.remove('fa-facebook', 'fa-instagram', 'fa-x-twitter');
+
+        if (platform === 'facebook') {
+            iconElement.classList.add('fa-facebook');
+            hintElement.innerText = "For e.g., 4 Years Facebook Account";
+        } else if (platform === 'instagram') {
+            iconElement.classList.add('fa-instagram');
+            hintElement.innerText = "For e.g., 50k Followers Instagram Account";
+        } else if (platform === 'twitter') {
+            // Using the modern 'X' logo
+            iconElement.classList.add('fa-x-twitter');
+            hintElement.innerText = "For e.g., Verified Twitter Account";
+        }
+    });
+</script>
+
+</body>
+</html>
